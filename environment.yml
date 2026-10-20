@@ -1,0 +1,15 @@
+name: pydc
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pyscf>=2.3
+  - ase
+  - dftd4
+  - dftd4-python
+  - pytest
+  - pip
+  - pip:
+      - -e .

@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Tests and tools
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local reference material (lab notes, papers, drafts); not distributed
+External_examples/
+
+# Calculation directories written by the examples
+orca_*/
+qchem_*/
+triage_*/
+aims_*/
+vasp_*/
+cp2k_*/
+d4/
+
+# Large program outputs and scratch files
+*.gbw
+*.densities
+*.tmp
+WAVECAR
+CHGCAR
+*.chk

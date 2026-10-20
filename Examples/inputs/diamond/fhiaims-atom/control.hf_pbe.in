@@ -1,0 +1,10 @@
+charge 0.0
+spin collinear
+xc hf
+total_energy_method pbe
+sc_iter_limit 0
+sc_accuracy_rho 1
+sc_accuracy_etot 1e-06
+occupation_type gaussian 1e-15
+override_illconditioning .true.
+elsi_restart read_and_write 500

@@ -1,0 +1,9 @@
+! r2SCAN MORead def2-TZVPPD TightSCF
+%pal nprocs 4 end
+%maxcore 2000
+%moinp "hf.gbw"
+%scf MaxIter 1 end
+* xyz 0 3
+O       0.0000000000     0.0000000000     0.6044901800
+O       0.0000000000     0.0000000000    -0.6044901800
+*

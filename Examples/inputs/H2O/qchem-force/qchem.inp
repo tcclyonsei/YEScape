@@ -1,0 +1,13 @@
+$molecule
+   0  1
+   O       0.0000000000     0.0000000000     0.1177900000
+   H       0.0000000000     0.7554530000    -0.4711610000
+   H       0.0000000000    -0.7554530000    -0.4711610000
+$end
+
+$rem
+   jobtype                force
+   method                 r2scan
+   dc_dft                 true
+   basis                  def2-tzvppd
+$end
