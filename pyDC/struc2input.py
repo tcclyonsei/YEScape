@@ -83,6 +83,11 @@ class Structure:
                 comment = f'Lattice="{cell}" Properties=species:S:1:pos:R:3 pbc="T T T"'
         return '\n'.join([str(self.natm), comment, *self.atom_lines()]) + '\n'
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> 4fa291a (VASP and FHI-AIMS Added)
     def to_geometry_in(self):
         """FHI-aims geometry.in with Cartesian coordinates; lattice_vector lines for periodic structures."""
         lines = [f'# {self.name}']
@@ -91,6 +96,10 @@ class Structure:
         lines += ['atom {:20.12f} {:20.12f} {:20.12f} {}'.format(*xyz, s) for s, xyz in zip(self.symbols, self.coords)]
         return '\n'.join(lines) + '\n'
 
+<<<<<<< HEAD
+=======
+>>>>>>> 7bb0d61 (VASP and FHI-AIMS Added)
+>>>>>>> 4fa291a (VASP and FHI-AIMS Added)
     def to_poscar(self, comment=None):
         """VASP 5 POSCAR with Cartesian coordinates; atoms are grouped by element."""
         if not self.periodic:
