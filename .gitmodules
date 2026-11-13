@@ -1,0 +1,9 @@
+[submodule "external/triage"]
+	path = external/triage
+	url = https://github.com/mhyeok1/triage
+[submodule "external/dand"]
+	path = external/dand
+	url = https://github.com/mhyeok1/dand.git
+[submodule "external/KSPies"]
+	path = external/KSPies
+	url = https://github.com/ssnam92/KSPies.git
