@@ -114,7 +114,7 @@ html, body {{
 <div class="google-sites-bar">
   <span class="version-tag">YESCAPE v0.2.0</span>
   <button class="nav-btn-embed" id="themeBtn" type="button" onclick="toggleTheme()">Dark Mode</button>
-  <a class="nav-btn-embed" href="https://github.com/Yonsei-Sien/dcdft_tutorial" target="_blank" rel="noopener">GitHub ↗</a>
+  <a class="nav-btn-embed" href="https://github.com/tcclyonsei/YEScape" target="_blank" rel="noopener">GitHub ↗</a>
 </div>
 
 <div class="doc-container">
@@ -204,7 +204,7 @@ def build_all_in_one(embed_css: str, js: str, logo_b64: str):
 <div class="google-sites-bar">
   <span class="version-tag">YESCAPE v0.2.0</span>
   <button class="nav-btn-embed" id="themeBtn" type="button" onclick="toggleTheme()">Dark Mode</button>
-  <a class="nav-btn-embed" href="https://github.com/Yonsei-Sien/dcdft_tutorial" target="_blank" rel="noopener">GitHub ↗</a>
+  <a class="nav-btn-embed" href="https://github.com/tcclyonsei/YEScape" target="_blank" rel="noopener">GitHub ↗</a>
 </div>
 
 <div class="doc-container">

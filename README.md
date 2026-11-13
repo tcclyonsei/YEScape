@@ -51,7 +51,7 @@ Installing `YESCAPE` via `pip install -e .` automatically initializes all bundle
 
 ```bash
 # 1. Clone the repository and install YESCAPE in editable mode
-git clone --recurse-submodules https://github.com/Yonsei-Sien/dcdft_tutorial.git
+git clone --recurse-submodules https://github.com/tcclyonsei/YEScape.git
 cd dcdft_tutorial
 
 # 2. Create the conda environment and install YESCAPE
