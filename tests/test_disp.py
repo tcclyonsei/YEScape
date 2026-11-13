@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from pyDC import Structure
-from pyDC.DispTranspiler import DispTranspiler, damping_params
+from Yescape import Structure
+from Yescape.Transpile import Disp, DispTranspiler, damping_params
 
 STRUC = Path(__file__).resolve().parent.parent / 'Examples' / 'structures'
 

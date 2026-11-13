@@ -10,9 +10,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from pyDC import Structure
-from pyDC.Cluster.OrcaTranspiler import OrcaTranspiler
-from pyDC.Cluster.QChemTranspiler import QChemTranspiler
+from Yescape import Structure
+from Yescape.Transpile import Orca, OrcaTranspiler, QChem, QChemTranspiler, parse_gradient
 
 STRUC = Path(__file__).resolve().parent.parent / 'Examples' / 'structures'
 HE = Structure(['He'], [[0, 0, 0]], name='He')
@@ -105,7 +104,6 @@ def qchem_gradient_block(grad):
 
 
 def test_qchem_gradient_parser_handles_column_blocks():
-    from pyDC.Cluster.QChemTranspiler import parse_gradient
     rng = np.random.default_rng(1)
     grad = np.round(rng.normal(scale=0.01, size=(16, 3)), 7)
     text = 'Total energy in the final basis set = -383.0\n' + qchem_gradient_block(grad * 0) + '\n' + \

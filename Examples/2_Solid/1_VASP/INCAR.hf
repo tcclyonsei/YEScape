@@ -1,0 +1,18 @@
+SYSTEM   = diamond_HF
+ISPIN    = 1
+NSW      = 0
+EDIFF    = 1e-06
+NELM     = 500
+ENCUT    = 600
+ISMEAR   = 0
+SIGMA    = 0.05
+LWAVE    = .TRUE.
+LCHARG   = .FALSE.
+
+# Step 1: Periodic Hartree-Fock exact exchange settings
+LHFCALC  = .TRUE.
+LFOCKACE = .TRUE.
+AEXX     = 1.0
+ALDAC    = 0.0
+AGGAC    = 0.0
+

@@ -1,0 +1,9 @@
+# VASP POTCAR for Carbon (C)
+# -----------------------------------------------------------------------------
+# Note: VASP PAW pseudopotentials are proprietary and subject to a VASP license.
+# Please generate/copy the official Carbon PAW PBE potential here:
+#
+#   cat $VASP_PP_PATH/potpaw_PBE/C/POTCAR > POTCAR
+#
+# If running run.sh with $VASP_PP_PATH set, it will automatically link/copy it.
+# -----------------------------------------------------------------------------

@@ -1,45 +1,58 @@
 #!/bin/bash
+# ==============================================================================
+# Two-Step DC-DFT (HF-DFT) Workflow in VASP: Diamond Crystal
+# ==============================================================================
+# Step 1: Converge periodic Hartree-Fock (HF) and generate WAVECAR.
+# Step 2: Non-SCF evaluation of target functionals (r2SCAN, PBE) on the HF density
+#         using ALGO = Eigenval (zero further density relaxation).
+# ==============================================================================
 set -e
 cd "$(dirname "$0")"
-VASP="${VASP_COMMAND:-vasp_std}"
-POTCAR_DIR=$VASP_PP_PATH
 
-# Check or construct POTCAR
-if [ ! -f POTCAR ]; then
-  if [ -n "$POTCAR_DIR" ] && [ -d "$POTCAR_DIR" ]; then
-    cat "$POTCAR_DIR/C/POTCAR" > POTCAR
+VASP="${VASP_COMMAND:-vasp_std}"
+
+# 0. Check or prepare POTCAR
+if [ ! -s POTCAR ] || grep -q "proprietary" POTCAR 2>/dev/null; then
+  if [ -n "$VASP_PP_PATH" ] && [ -f "$VASP_PP_PATH/potpaw_PBE/C/POTCAR" ]; then
+    echo "==> Preparing POTCAR from $VASP_PP_PATH/potpaw_PBE/C/POTCAR"
+    cat "$VASP_PP_PATH/potpaw_PBE/C/POTCAR" > POTCAR
+  elif [ -n "$VASP_PP_PATH" ] && [ -f "$VASP_PP_PATH/C/POTCAR" ]; then
+    echo "==> Preparing POTCAR from $VASP_PP_PATH/C/POTCAR"
+    cat "$VASP_PP_PATH/C/POTCAR" > POTCAR
   else
-    echo "Error: POTCAR not found in workdir and POTCAR_DIR '$POTCAR_DIR' not accessible." >&2
-    exit 1
+    echo "Warning: POTCAR not found or is a placeholder."
+    echo "Please set VASP_PP_PATH or provide the Carbon POTCAR directly."
   fi
 fi
 
-# 1. Run HF calculation
-echo "==> [pyDC/VASP] Running HF calculation"
-rm -rf hf && mkdir hf && cd hf
+# 1. Step 1: Run periodic HF calculation
+echo "==> [VASP] Step 1: Running HF calculation (generating WAVECAR)..."
+rm -rf run_hf && mkdir -p run_hf && cd run_hf
 ln -sf ../POSCAR ../KPOINTS ../POTCAR .
 cp ../INCAR.hf INCAR
 $VASP > vasp.out
-cp OUTCAR ../hf.out 2>/dev/null || true
+cp OUTCAR ../hf.out
 cd ..
 
-# 2. Run HF-DFT: r2scan on HF density
-echo "==> [pyDC/VASP] Running hf_r2scan"
-rm -rf hf_r2scan && mkdir hf_r2scan && cd hf_r2scan
+# 2. Step 2: Evaluate r2SCAN on HF density (ALGO = Eigenval)
+echo "==> [VASP] Step 2: Evaluating r2SCAN on HF density..."
+rm -rf run_hf_r2scan && mkdir -p run_hf_r2scan && cd run_hf_r2scan
 ln -sf ../POSCAR ../KPOINTS ../POTCAR .
-cp ../hf/WAVECAR .
+cp ../run_hf/WAVECAR .
 cp ../INCAR.hf_r2scan INCAR
 $VASP > vasp.out
-cp OUTCAR ../hf_r2scan.out 2>/dev/null || true
+cp OUTCAR ../hf_r2scan.out
 cd ..
 
-# 2. Run HF-DFT: pbe on HF density
-echo "==> [pyDC/VASP] Running hf_pbe"
-rm -rf hf_pbe && mkdir hf_pbe && cd hf_pbe
+# 3. Step 2: Evaluate PBE on HF density (ALGO = Eigenval)
+echo "==> [VASP] Step 2: Evaluating PBE on HF density..."
+rm -rf run_hf_pbe && mkdir -p run_hf_pbe && cd run_hf_pbe
 ln -sf ../POSCAR ../KPOINTS ../POTCAR .
-cp ../hf/WAVECAR .
+cp ../run_hf/WAVECAR .
 cp ../INCAR.hf_pbe INCAR
 $VASP > vasp.out
-cp OUTCAR ../hf_pbe.out 2>/dev/null || true
+cp OUTCAR ../hf_pbe.out
 cd ..
+
+echo "==> [VASP] Two-step DC-DFT calculation complete!"
 

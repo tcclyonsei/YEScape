@@ -14,8 +14,8 @@ pytest.importorskip('pyscf')
 from pyscf import dft, gto, lib, scf
 from scipy.linalg import eigh
 
-from pyDC import Structure
-from pyDC.Cluster.PySCFTranspiler import PySCFTranspiler, dual_basis_dm
+from Yescape import Structure
+from Yescape.PySCF import CUHF, dual_basis_dm
 
 STRUC = Path(__file__).resolve().parent.parent / 'Examples' / 'structures'
 
@@ -66,17 +66,29 @@ def reference_dual_dm(mol1, mol2, dm1):
 
 def hf_pair(xyz, b1, b2, charge=0, spin=0, reference='auto'):
     st = Structure.from_xyz(STRUC / xyz, charge=charge, spin=spin)
-    t = PySCFTranspiler(st, basis=b1, reference=reference)
-    mf = t.run_hf()
-    return mf.mol, t.build_mol(b2, verbose=0), np.asarray(mf.make_rdm1())
+    mol1 = st.to_pyscf(basis=b1, verbose=0)
+    mol2 = st.to_pyscf(basis=b2, verbose=0)
+    if spin == 0 and reference in ('auto', 'R'):
+        mf = scf.RHF(mol1).run(verbose=0)
+    elif reference == 'CU':
+        mf = CUHF(mol1).run(verbose=0)
+    elif reference == 'RO':
+        mf = scf.ROHF(mol1).run(verbose=0)
+    else:
+        mf = scf.UHF(mol1).run(verbose=0)
+    return mol1, mol2, np.asarray(mf.make_rdm1())
 
 
 def test_matches_si_script():
     coord = 'H 0 0 0; H 0 0 0.9'
     e_si = si_script(coord, 'def2-svpd', 'def2-qzvpd', 'r2scan')
     h2 = Structure(['H', 'H'], [[0, 0, 0], [0, 0, 0.9]])
-    res = PySCFTranspiler(h2, basis='def2-svpd', basis2='def2-qzvpd').run('r2scan')
-    assert res.e_dft['r2scan'] == pytest.approx(e_si, abs=1e-8)
+    mol1 = h2.to_pyscf(basis='def2-svpd', verbose=0)
+    mol2 = h2.to_pyscf(basis='def2-qzvpd', verbose=0)
+    mf = scf.RHF(mol1).run(verbose=0)
+    dm2 = dual_basis_dm(mol1, mol2, mf.make_rdm1())
+    e_calc = dft.RKS(mol2, xc='r2scan').energy_tot(dm2)
+    assert e_calc == pytest.approx(e_si, abs=1e-8)
 
 
 def test_restricted_matches_explicit_integrals():
@@ -118,7 +130,10 @@ def test_same_basis_is_identity():
 
 def test_hf_energy_lies_between_small_and_large_basis():
     water = Structure.from_xyz(STRUC / 'H2O.xyz')
-    small = PySCFTranspiler(water, basis='def2-svpd').run('hf')
-    dual = PySCFTranspiler(water, basis='def2-svpd', basis2='def2-tzvppd').run('hf')
-    large = PySCFTranspiler(water, basis='def2-tzvppd').run('hf')
-    assert large.e_hf <= dual.e_dft['hf'] < small.e_hf
+    mol_s = water.to_pyscf(basis='def2-svpd', verbose=0)
+    mol_l = water.to_pyscf(basis='def2-tzvppd', verbose=0)
+    mf_s = scf.RHF(mol_s).run(verbose=0)
+    mf_l = scf.RHF(mol_l).run(verbose=0)
+    dm_dual = dual_basis_dm(mol_s, mol_l, mf_s.make_rdm1())
+    e_dual = scf.RHF(mol_l).energy_tot(dm_dual)
+    assert mf_l.e_tot <= e_dual < mf_s.e_tot

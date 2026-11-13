@@ -1,4 +1,4 @@
-name: pydc
+name: yescape
 channels:
   - conda-forge
 dependencies:

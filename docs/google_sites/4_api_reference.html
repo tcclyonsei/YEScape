@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API Reference — YESCAPE Documentation</title>
+<style>
+
+:root {
+  --primary: #003893;
+  --primary-hover: #002868;
+  --primary-light: #eff6ff;
+  --primary-border: #bfdbfe;
+  --header-bg: #0f172a;
+  --header-text: #f8fafc;
+  --bg: #ffffff;
+  --sidebar-bg: #f8fafc;
+  --surface: #ffffff;
+  --code-bg: #f1f5f9;
+  --code-header: #e2e8f0;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --admonition-note-bg: #f0f7ff;
+  --admonition-note-border: #0052cc;
+  --admonition-tip-bg: #f0fdf4;
+  --admonition-tip-border: #16a34a;
+  --admonition-warn-bg: #fffbeb;
+  --admonition-warn-border: #d97706;
+  --api-sig-bg: #f1f5f9;
+  --api-sig-border: #003893;
+  --kw: #003893;
+  --str: #0f766e;
+  --com: #64748b;
+  --fn: #7c3aed;
+}
+
+body.dark {
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --primary-light: #1e293b;
+  --primary-border: #334155;
+  --header-bg: #090d16;
+  --header-text: #f8fafc;
+  --bg: #0f172a;
+  --sidebar-bg: #131c31;
+  --surface: #1e293b;
+  --code-bg: #0b1120;
+  --code-header: #1e293b;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border: #1e293b;
+  --admonition-note-bg: #172554;
+  --admonition-note-border: #3b82f6;
+  --admonition-tip-bg: #052e16;
+  --admonition-tip-border: #22c55e;
+  --admonition-warn-bg: #451a03;
+  --admonition-warn-border: #f59e0b;
+  --api-sig-bg: #1e293b;
+  --api-sig-border: #60a5fa;
+  --kw: #93c5fd;
+  --str: #5eead4;
+  --com: #64748b;
+  --fn: #c4b5fd;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Google Sites / Iframe Embed Mode (?embed=1) */
+body.embed-mode .navbar {
+  display: none;
+}
+body.embed-mode .toc-right {
+  top: 16px;
+  height: calc(100vh - 32px);
+}
+
+/* Top Navigation Bar (PySCF / PyData Sphinx / ASE style) */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 58px;
+  background: var(--header-bg);
+  color: var(--header-text);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 28px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--header-text);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+.navbar-logo-wrap {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+}
+.navbar-logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.version-tag {
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.12);
+  color: #93c5fd;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 24px;
+  flex-wrap: wrap;
+}
+.navbar-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 5px;
+  transition: background .15s, color .15s;
+}
+.navbar-links a:hover {
+  color: #ffffff;
+  background: rgba(255,255,255,0.08);
+}
+.navbar-links a.active {
+  color: #ffffff;
+  background: #003893;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
+}
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.search-box {
+  position: relative;
+}
+.search-box input {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  width: 200px;
+  outline: none;
+}
+.search-box input::placeholder { color: #94a3b8; }
+.search-box input:focus {
+  background: rgba(255,255,255,0.16);
+  border-color: #60a5fa;
+}
+.nav-btn {
+  background: rgba(255,255,255,0.1);
+  color: #e2e8f0;
+  border: 1px solid rgba(255,255,255,0.18);
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12.5px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.18); color: #ffffff; }
+
+/* 2-Column Layout without Left Sidebar (Centered Main Content + Right On-This-Page TOC) */
+.doc-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  max-width: 1260px;
+  margin: 0 auto;
+  min-height: calc(100vh - 58px);
+}
+@media (max-width: 1060px) {
+  .doc-container { grid-template-columns: 1fr; }
+  .toc-right { display: none; }
+}
+
+/* Main Content Area */
+.content-main {
+  padding: 36px 48px 72px;
+  max-width: 1020px;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .content-main { padding: 22px 18px 50px; }
+}
+
+/* Hero Banner (PySCF / ASE style) */
+.doc-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 28px;
+  background: var(--primary-light);
+  border: 1px solid var(--primary-border);
+  border-radius: 8px;
+  margin-bottom: 32px;
+}
+.doc-hero-logo {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.doc-hero h1 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.doc-hero p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+.hero-badges {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hero-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Page Header for Subpages */
+.page-header {
+  margin-bottom: 28px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+}
+.page-header .breadcrumb {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.page-header .breadcrumb a {
+  color: var(--primary);
+  text-decoration: none;
+}
+.page-header h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+.page-header p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+/* Section Typography */
+.doc-section {
+  margin-bottom: 42px;
+  padding-bottom: 8px;
+}
+h2 {
+  font-size: 21px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+h2 .headerlink {
+  font-size: 15px;
+  color: var(--text-muted);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity .15s;
+}
+h2:hover .headerlink { opacity: 1; }
+h3 {
+  font-size: 16.5px;
+  font-weight: 600;
+  margin: 24px 0 10px;
+  color: var(--text);
+}
+
+/* Module Feature Matrix (ASE / PySCF style) */
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 18px 0 24px;
+}
+@media (max-width: 760px) {
+  .module-grid { grid-template-columns: 1fr; }
+}
+.module-box {
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: 6px;
+  padding: 16px 18px;
+  background: var(--surface);
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: border-color .15s, box-shadow .15s;
+}
+a.module-box:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(0, 56, 147, 0.08);
+}
+.module-box h4 {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--primary);
+}
+.module-box p {
+  margin: 0;
+  font-size: 13.4px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Sphinx / ReadTheDocs Admonition Callouts */
+.admonition {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--admonition-note-border);
+  background: var(--admonition-note-bg);
+  border-radius: 0 6px 6px 0;
+  font-size: 13.8px;
+}
+.admonition.tip {
+  border-left-color: var(--admonition-tip-border);
+  background: var(--admonition-tip-bg);
+}
+.admonition.warning {
+  border-left-color: var(--admonition-warn-border);
+  background: var(--admonition-warn-bg);
+}
+.admonition-title {
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* Code Blocks & Inline Code */
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  background: var(--code-bg);
+  padding: 2px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+.code-wrap {
+  position: relative;
+  margin: 12px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.code-bar {
+  background: var(--code-header);
+  padding: 5px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.copy-btn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.copy-btn:hover { border-color: var(--primary); color: var(--primary); }
+pre {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--code-bg);
+  overflow-x: auto;
+  font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Sphinx Autodoc API Reference Signatures (PySCF / ASE style) */
+.api-item {
+  margin: 20px 0 26px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.api-sig {
+  background: var(--api-sig-bg);
+  border-left: 4px solid var(--api-sig-border);
+  padding: 9px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13.2px;
+  overflow-x: auto;
+}
+.api-sig .api-kind {
+  color: var(--kw);
+  font-weight: 700;
+  margin-right: 6px;
+}
+.api-sig .api-name {
+  font-weight: 700;
+  color: var(--text);
+}
+.api-sig .api-params {
+  color: var(--text-muted);
+}
+.api-body {
+  padding: 12px 16px;
+  font-size: 13.8px;
+}
+.api-body p { margin: 0 0 10px; }
+.api-field-list {
+  margin: 8px 0 0;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 6px 12px;
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+.api-field-name {
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* Tables (Q-Chem / ORCA Manual style) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin: 14px 0 20px;
+  border: 1px solid var(--border);
+}
+th, td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--sidebar-bg);
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--text);
+}
+tr:hover td { background: var(--sidebar-bg); }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  gap: 4px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 8px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* Right Sidebar ("On this page" TOC) */
+.toc-right {
+  padding: 36px 16px;
+  position: sticky;
+  top: 58px;
+  height: calc(100vh - 58px);
+  overflow-y: auto;
+  border-left: 1px solid var(--border);
+  font-size: 12.5px;
+}
+.toc-title {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+}
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-left: 1px solid var(--border);
+}
+.toc-list li { margin: 5px 0; }
+.toc-list a {
+  display: block;
+  padding: 3px 0 3px 12px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.toc-list a:hover { color: var(--primary); }
+
+/* Interactive Parameter Widget */
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 12px;
+}
+@media (max-width: 720px) { .calc-grid { grid-template-columns: 1fr; } }
+.calc-box {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  background: var(--sidebar-bg);
+}
+.calc-box h4 { margin: 0 0 10px; font-size: 14px; color: var(--primary); }
+.calc-controls { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.calc-controls select, .calc-controls input {
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.st-safe { background: #dcfce7; color: #166534; }
+.st-likely { background: #fef9c3; color: #854d0e; }
+.st-caut { background: #ffedd5; color: #9a3412; }
+.st-very { background: #fee2e2; color: #991b1b; }
+
+/* Prev / Next Page Navigation (ReadTheDocs / PyData Sphinx style) */
+.page-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.pager-link {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text);
+  min-width: 180px;
+  transition: border-color .15s, background .15s;
+}
+.pager-link:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+.pager-link.next {
+  text-align: right;
+  margin-left: auto;
+}
+.pager-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+.pager-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Footer */
+.doc-footer {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 12.8px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+.doc-footer a { color: var(--primary); text-decoration: none; }
+.doc-footer a:hover { text-decoration: underline; }
+
+
+/* Google Sites Embed Specific Overrides */
+html, body {
+  background: var(--bg);
+  overflow-x: hidden;
+}
+.google-sites-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.nav-btn-embed {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.nav-btn-embed:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+</style>
+</head>
+<body>
+
+<div class="google-sites-bar">
+  <span class="version-tag">YESCAPE v0.2.0</span>
+  <button class="nav-btn-embed" id="themeBtn" type="button" onclick="toggleTheme()">Dark Mode</button>
+  <a class="nav-btn-embed" href="https://github.com/Yonsei-Sien/dcdft_tutorial" target="_blank" rel="noopener">GitHub ↗</a>
+</div>
+
+<div class="doc-container">
+  <main class="content-main" id="docMain">
+
+    <div class="page-header">
+      <div class="breadcrumb"><a href="index.html">YESCAPE</a> / API Reference</div>
+      <h1>API Reference</h1>
+      <p>Classes, functions, and parameters across all <code>Yescape</code> subpackages.</p>
+    </div>
+
+    <section class="doc-section" id="api-structure">
+      <h2>1. Core Structure &amp; Base Classes <a class="headerlink" href="#api-structure">#</a></h2>
+
+      <div class="api-item">
+        <div class="api-sig">
+          <span class="api-kind">class</span><span class="api-name">Yescape.Structure</span><span class="api-params">(symbols, coords, charge=0, spin=0, lattice=None, name='mol')</span>
+        </div>
+        <div class="api-body">
+          <p>Atomic structure container for isolated molecules and periodic crystals.</p>
+          <div class="api-field-list">
+            <div class="api-field-name">Parameters</div>
+            <div>
+              <code>symbols</code> (<i>list[str]</i>) — Chemical element symbols.<br>
+              <code>coords</code> (<i>array_like, shape (natm, 3)</i>) — Cartesian atomic coordinates in Ångström.<br>
+              <code>charge</code> (<i>int, default 0</i>) — Total net molecular charge.<br>
+              <code>spin</code> (<i>int, default 0</i>) — Unpaired electron count \(2S = N_\alpha - N_\beta\).<br>
+              <code>lattice</code> (<i>array_like, shape (3, 3), optional</i>) — Unit cell lattice vectors as rows in Ångström.
+            </div>
+            <div class="api-field-name">Methods</div>
+            <div>
+              <code>from_xyz(path, charge=0, spin=0, name=None)</code>, <code>from_file(path, ...)</code>, <code>from_ase(atoms, ...)</code>,
+              <code>to_pyscf(basis=None, **kwargs)</code>, <code>to_ase()</code>, <code>to_xyz()</code>, <code>to_poscar()</code>, <code>to_geometry_in()</code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="api-item">
+        <div class="api-sig">
+          <span class="api-kind">class</span><span class="api-name">Yescape.BashTranspiler</span><span class="api-params">(*, workdir='.', mode='write', command=None)</span>
+        </div>
+        <div class="api-body">
+          <p>Base class for external code workflow generators and batch runners.</p>
+          <div class="api-field-list">
+            <div class="api-field-name">Methods</div>
+            <div>
+              <code>execute()</code> — Write inputs and shell script (<code>mode='write'</code>) or run and return parsed output (<code>mode='run'</code>).<br>
+              <code>calculate(directory=None, mode=None)</code> — Convenience wrapper accepting <code>mode='w'</code> or <code>mode='r'</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="api-pyscf">
+      <h2>2. <code>Yescape.PySCF</code> &amp; <code>Yescape.PySCF.KSPies</code> <a class="headerlink" href="#api-pyscf">#</a></h2>
+
+      <div class="api-item">
+        <div class="api-sig">
+          <span class="api-kind">class</span><span class="api-name">Yescape.PySCF.CUHF</span><span class="api-params">(mol)</span>
+        </div>
+        <div class="api-body">
+          <p>Constrained Unrestricted Hartree–Fock SCF solver subclassing <code>pyscf.scf.uhf.UHF</code> (Tsuchimochi &amp; Scuseria, <i>J. Chem. Phys.</i> <b>134</b>, 064101 (2011)).</p>
+          <div class="api-field-list">
+            <div class="api-field-name">Functions</div>
+            <div><code>Yescape.PySCF.get_cuhf_fock(focka_fockb, dma_dmb, s)</code> — Apply core–virtual spin-coupling constraint to \((\mathbf{F}^\alpha, \mathbf{F}^\beta)\).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="api-item">
+        <div class="api-sig">
+          <span class="api-kind">function</span><span class="api-name">Yescape.PySCF.dual_basis_dm</span><span class="api-params">(mol1, mol2, dm1)</span>
+        </div>
+        <div class="api-body">
+          <p>Project a converged HF density matrix <code>dm1</code> from primary basis <code>mol1</code> into target basis <code>mol2</code> via mixed-basis J/K integrals and a single Fock diagonalization (Kim <i>et al.</i>, <i>J. Phys. Chem. Lett.</i> <b>16</b>, 939 (2025)).</p>
+          <div class="api-field-list">
+            <div class="api-field-name">Returns</div>
+            <div><code>dm2</code> (<i>ndarray</i>) — Projected density matrix in <code>mol2</code> AO basis, shape <code>(nao2, nao2)</code> for restricted or <code>(2, nao2, nao2)</code> for unrestricted.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="api-item" id="api-kspies">
+        <div class="api-sig">
+          <span class="api-kind">module</span><span class="api-name">Yescape.PySCF.KSPies</span><span class="api-params"> (alias: Yescape.KSPies)</span>
+        </div>
+        <div class="api-body">
+          <p>Kohn–Sham Python-based Inversion Evaluation Software (Nam, McCarty, Park, Sim, <i>J. Chem. Phys.</i> <b>154</b>, 124122 (2021)).</p>
+          <div class="api-field-list">
+            <div class="api-field-name">Classes</div>
+            <div>
+              <code>RWY(mol, dm_tar, pbas=None, S=None, guide='faxc', tol=1e-6, reg=0.0, method='bfgs')</code> — Restricted Wu–Yang inversion.<br>
+              <code>UWY(mol, dm_tar, pbas=None, S=None, guide='faxc', tol=1e-6, reg=0.0, method='bfgs')</code> — Unrestricted Wu–Yang inversion.<br>
+              <code>RZMP(mol, dm_tar, guide='faxc', level_shift=0.1, max_cycle=200, ztol=1e-5, dm_init=None)</code> — Restricted Zhao–Morrison–Parr inversion.<br>
+              <code>UZMP(mol, dm_tar, guide='faxc', level_shift=0.1, max_cycle=200, ztol=1e-5, dm_init=None)</code> — Unrestricted Zhao–Morrison–Parr inversion.
+            </div>
+            <div class="api-field-name">Utilities</div>
+            <div><code>wyscf</code>, <code>project_b</code>, <code>numint_3c2b</code>, <code>mo2ao</code>, <code>readwfn</code> (<code>wfnreader</code>), <code>eval_vh</code>, <code>eval_vxc</code>, <code>parse_guide</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="api-transpile">
+      <h2>3. <code>Yescape.Transpile</code> <a class="headerlink" href="#api-transpile">#</a></h2>
+
+      <div class="api-item">
+        <div class="api-sig">
+          <span class="api-kind">class</span><span class="api-name">Yescape.Transpile.Orca</span><span class="api-params">(structure, basis, xc='PBE', reference='auto', *, workdir='orca', mode='write', command=None, nprocs=1, maxcore=None, keywords='')</span>
+        </div>
+        <div class="api-body">
+          <p>ORCA HF-DFT input/script generator and output parser using <code>MORead</code> and <code>%scf MaxIter 1 end</code>.</p>
+        </div>
+      </div>
+
+      <div class="api-item">
+        <div class="api-sig">
+          <span class="api-kind">class</span><span class="api-name">Yescape.Transpile.QChem</span><span class="api-params">(structure, basis, xc='pbe', reference='auto', *, workdir='qchem', mode='write', command=None, nprocs=1, jobtype='sp', rem=None)</span>
+        </div>
+        <div class="api-body">
+          <p>Q-Chem native <code>DC_DFT = TRUE</code> transpiler supporting single-point energies (<code>jobtype='sp'</code>) and analytical Z-vector gradients/forces (<code>jobtype='force'</code>).</p>
+        </div>
+      </div>
+
+      <div class="api-item">
+        <div class="api-sig">
+          <span class="api-kind">class</span><span class="api-name">Yescape.Transpile.Disp</span><span class="api-params">(structure, xc=None, scheme='d2c', params=None, workdir='d4', mode='write', command=None)</span>
+        </div>
+        <div class="api-body">
+          <p>DFT-D4 dispersion engine with built-in parameter tables for both <code>scheme='d2c'</code> (refitted for HF densities) and <code>scheme='d4'</code> (standard self-consistent DFT-D4). Call <code>.energy()</code> for direct evaluation in Hartree.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="api-triage">
+      <h2>4. <code>Yescape.Triage</code> <a class="headerlink" href="#api-triage">#</a></h2>
+
+      <div class="api-item">
+        <div class="api-sig">
+          <span class="api-kind">class</span><span class="api-name">Yescape.Triage.Triage</span><span class="api-params">(reaction, triage_dir=None, *, workdir='triage', mode='write', command=None)</span>
+        </div>
+        <div class="api-body">
+          <p>Reaction density-sensitivity workflow and direct interface to <code>external/triage</code>.</p>
+          <div class="api-field-list">
+            <div class="api-field-name">Parameters</div>
+            <div><code>reaction</code> — List of <code>(Structure, coeff)</code> or <code>(Structure, coeff, Z)</code> tuples with signed integer stoichiometry.</div>
+            <div class="api-field-name">Utilities</div>
+            <div>
+              <code>triage_band(S)</code>, <code>classify_coverage(symbols)</code>, <code>evaluate_inprocess()</code>,
+              <code>launch_webui(host='127.0.0.1', port=8000)</code>, <code>load_triage_module(name)</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="api-dandelion">
+      <h2>5. <code>Yescape.Dandelion</code> (<code>Yescape.Dand</code>) <a class="headerlink" href="#api-dandelion">#</a></h2>
+
+      <div class="api-item">
+        <div class="api-sig">
+          <span class="api-kind">class</span><span class="api-name">Yescape.Dandelion.Dandelion</span><span class="api-params">(reactant=None, product=None, *, stage='all', engine='uma', method='both', n_samples=20, workdir='dand_job', mode='write', command=None)</span>
+        </div>
+        <div class="api-body">
+          <p>Automated reaction-space and near-TS sampling workflow (aliased as <code>Yescape.Dand</code>).</p>
+          <div class="api-field-list">
+            <div class="api-field-name">Stages</div>
+            <div><code>'prep'</code> (conformer &amp; complex alignment), <code>'sample'</code> (SE-GSM &amp; NEB to <code>xtb.h5</code>), <code>'refine'</code> (ORCA force refinement to <code>wb97x.h5</code>), or <code>'all'</code>.</div>
+            <div class="api-field-name">Submodules</div>
+            <div><code>Yescape.Dandelion.prep</code>, <code>Yescape.Dandelion.segsm</code>, <code>Yescape.Dandelion.neb</code>, <code>Yescape.Dandelion.refine</code>, <code>Yescape.Dandelion.utils</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-pager">
+      <a class="pager-link prev" href="user-guide.html">
+        <span class="pager-label">← Previous Page</span>
+        <span class="pager-title">User Guide</span>
+      </a>
+      <a class="pager-link next" href="examples.html">
+        <span class="pager-label">Next Page →</span>
+        <span class="pager-title">Examples &amp; Solid Manuals</span>
+      </a>
+    </nav>
+
+    <footer class="doc-footer">
+      <div>
+        <strong>YESCAPE v0.2.0</strong> — Yonsei Electronic Structure Calculations and Property Evaluation<br>
+        Theoretical &amp; Computational Chemistry Laboratory (<a href="https://tccl.yonsei.ac.kr" target="_blank" rel="noopener">TCCL</a>), Department of Chemistry, Yonsei University.
+      </div>
+      <div>Apache-2.0 License</div>
+    </footer>
+
+  </main>
+  <aside class="toc-right">
+    <div class="toc-title">On this page</div>
+    <ul class="toc-list">
+      <li><a href="#api-structure">1. Structure &amp; Base</a></li>
+      <li><a href="#api-pyscf">2. Yescape.PySCF &amp; KSPies</a></li>
+      <li><a href="#api-transpile">3. Yescape.Transpile</a></li>
+      <li><a href="#api-triage">4. Yescape.Triage</a></li>
+      <li><a href="#api-dandelion">5. Yescape.Dandelion</a></li>
+    </ul>
+  </aside>
+</div>
+
+<script>
+const D2C_PARAMS = {
+  pbe:     [1.78595387, 0.88511469, 2.32863362],
+  pbe0:    [1.53360351, 0.78689150, 3.25641582],
+  revpbe:  [1.80966761, 0.58558155, 2.71965468],
+  revpbe0: [1.74590783, 0.40385673, 4.26818294],
+  blyp:    [1.65244425, 0.56438878, 2.65715701],
+  b3lyp:   [1.35513689, 0.41757850, 3.84594813],
+  tpss:    [1.54044984, 0.69473318, 2.51512802],
+  tpss0:   [1.50843498, 0.60162555, 3.65500533],
+  scan:    [1.72616184, 0.06450398, 8.62911596],
+  scan0:   [3.69655894, 0.16214976, 8.90158495],
+  r2scan:  [0.02734375, 0.74707031, 3.34667969],
+  r2scan0: [3.97877459, 0.75987648, 5.45977445],
+  m06l:    [0.75781250, 0.81445313, 6.16992188],
+  m06:     [1.30522230, 0.83568617, 4.37780185]
+};
+
+const D4_PARAMS = {
+  pbe:     [0.95948085, 0.38574991, 4.80688534],
+  pbe0:    [1.20065498, 0.40085597, 5.02928789],
+  revpbe:  [1.74676530, 0.53634900, 3.07261485],
+  revpbe0: [1.57185414, 0.38705966, 4.11028876],
+  blyp:    [2.34076671, 0.44488865, 4.09330090],
+  b3lyp:   [2.02929367, 0.40868035, 4.53807137],
+  tpss:    [1.76596355, 0.42822303, 4.54257102],
+  tpss0:   [1.62438102, 0.40329022, 4.80537871],
+  scan:    [1.46126056, 0.62930855, 6.31284039],
+  scan0:   [6.11870000, 0.37500000, 8.11240000],
+  r2scan:  [0.60190000, 0.51560000, 5.77340000],
+  r2scan0: [0.89920000, 0.47780000, 5.87790000],
+  m06l:    [0.59493760, 0.71422359, 6.35314182],
+  m06:     [0.16366729, 0.53456413, 6.06192174]
+};
+
+function updateD4Table() {
+  const sel = document.getElementById("xcSelect");
+  const out = document.getElementById("d4Result");
+  if (!sel || !out) return;
+  const xc = sel.value;
+  const d2c = D2C_PARAMS[xc];
+  const d4 = D4_PARAMS[xc];
+  out.innerHTML = `
+    <table style="margin:6px 0 0; font-size:12.2px;">
+      <thead><tr><th>Scheme</th><th>s6</th><th>s8</th><th>a1</th><th>a2</th></tr></thead>
+      <tbody>
+        <tr><td><b>D²C</b> (HF)</td><td>1.0000</td><td>${d2c[0].toFixed(4)}</td><td>${d2c[1].toFixed(4)}</td><td>${d2c[2].toFixed(4)}</td></tr>
+        <tr><td><b>D4</b> (SCF)</td><td>1.0000</td><td>${d4[0].toFixed(4)}</td><td>${d4[1].toFixed(4)}</td><td>${d4[2].toFixed(4)}</td></tr>
+      </tbody>
+    </table>
+  `;
+}
+
+function updateTriageBand() {
+  const inp = document.getElementById("sInput");
+  const resEl = document.getElementById("triageBandResult");
+  if (!inp || !resEl) return;
+  const val = parseFloat(inp.value);
+  if (isNaN(val) || val < 0) {
+    resEl.innerHTML = `<span style="color:var(--text-muted)">Enter a non-negative sensitivity value S.</span>`;
+    return;
+  }
+  let tier = "BE VERY CAUTIOUS", cls = "st-very", msg = "Likely density-sensitive; use HF-DFT / D²C-DFT / hybrid.";
+  if (val < 1.0) {
+    tier = "SAFE"; cls = "st-safe"; msg = "Standard self-consistent DFA is fine.";
+  } else if (val < 2.0) {
+    tier = "LIKELY SAFE"; cls = "st-likely"; msg = "Standard DFA is usually fine; check if borderline.";
+  } else if (val < 4.0) {
+    tier = "BE CAUTIOUS"; cls = "st-caut"; msg = "Run a quick HF-DFT or hybrid check.";
+  }
+  const flagged = val >= 2.0 ? "True (S >= 2.0)" : "False";
+  resEl.innerHTML = `
+    <div style="margin-bottom:6px;"><span class="status-pill ${cls}">${tier}</span> &nbsp; <code>flagged = ${flagged}</code></div>
+    <div style="color:var(--text-muted); font-size:12.8px;">${msg}</div>
+  `;
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+  const isDark = document.body.classList.contains("dark");
+  const btn = document.getElementById("themeBtn");
+  if (btn) btn.textContent = isDark ? "Light" : "Dark";
+  try { localStorage.setItem("yescape_docs_theme", isDark ? "dark" : "light"); } catch(e) {}
+}
+
+function switchTab(btn, paneId) {
+  const section = btn.closest(".doc-section") || document;
+  section.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  section.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  const target = document.getElementById(paneId);
+  if (target) target.classList.add("active");
+}
+
+function copyCode(btn) {
+  const pre = btn.closest(".code-wrap").querySelector("pre");
+  if (!pre) return;
+  navigator.clipboard.writeText(pre.innerText).then(() => {
+    const old = btn.textContent;
+    btn.textContent = "Copied!";
+    setTimeout(() => { btn.textContent = old; }, 1400);
+  });
+}
+
+function filterDocs(q) {
+  const term = q.trim().toLowerCase();
+  document.querySelectorAll(".doc-section, .api-item").forEach(sec => {
+    sec.style.display = (!term || sec.innerText.toLowerCase().includes(term)) ? "" : "none";
+  });
+}
+
+(function initDocs() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("embed") === "1") {
+      document.body.classList.add("embed-mode");
+    }
+    if (localStorage.getItem("yescape_docs_theme") === "dark") {
+      document.body.classList.add("dark");
+      const btn = document.getElementById("themeBtn");
+      if (btn) btn.textContent = "Light";
+    }
+  } catch(e) {}
+  updateD4Table();
+  updateTriageBand();
+})();
+
+</script>
+</body>
+</html>

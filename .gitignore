@@ -21,6 +21,7 @@ Thumbs.db
 
 # Local reference material (lab notes, papers, drafts); not distributed
 External_examples/
+Trials/
 
 # Calculation directories written by the examples
 orca_*/

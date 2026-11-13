@@ -1,14 +1,16 @@
-SYSTEM = diamond_hf_pbe
-ISPIN = 1
-NSW = 0
-EDIFF = 1e-06
-NELM = 500
-ENCUT = 600
-ISMEAR = 0
-SIGMA = 0.05
-LWAVE = .FALSE.
-LCHARG = .FALSE.
-# Read HF WAVECAR and evaluate DFA on the HF density without SCF iterations
-ISTART = 1
-ALGO = Eigenval
-GGA = PE
+SYSTEM   = diamond_HF_PBE
+ISPIN    = 1
+NSW      = 0
+EDIFF    = 1e-06
+NELM     = 500
+ENCUT    = 600
+ISMEAR   = 0
+SIGMA    = 0.05
+LWAVE    = .FALSE.
+LCHARG   = .FALSE.
+
+# Step 2: Non-SCF PBE evaluation on HF density
+ISTART   = 1
+ALGO     = Eigenval
+GGA      = PE
+

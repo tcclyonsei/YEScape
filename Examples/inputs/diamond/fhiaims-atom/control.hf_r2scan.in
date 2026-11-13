@@ -1,5 +1,6 @@
 charge 0.0
 spin collinear
+default_initial_moment 2
 override_warning_libxc
 xc hf
 total_energy_method libxc MGGA_X_R2SCAN+MGGA_C_R2SCAN

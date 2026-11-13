@@ -5,8 +5,9 @@ xc hf
 total_energy_method libxc MGGA_X_R2SCAN+MGGA_C_R2SCAN
 k_grid 8 8 8
 sc_iter_limit 300
-sc_accuracy_rho 1
+sc_accuracy_rho 1e-05
 sc_accuracy_etot 1e-06
 occupation_type gaussian 0.1
 override_illconditioning .true.
 elsi_restart read_and_write 500
+
