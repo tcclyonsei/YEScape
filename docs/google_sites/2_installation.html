@@ -327,11 +327,11 @@ h3 {
 /* Module Feature Matrix (ASE / PySCF style) */
 .module-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
   margin: 18px 0 24px;
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .module-grid { grid-template-columns: 1fr; }
 }
 .module-box {
@@ -740,19 +740,16 @@ $ pip install -e .</code></pre>
     </section>
 
     <section class="doc-section" id="companion-envs">
-      <h2>2. Companion Environments for External Submodules <a class="headerlink" href="#companion-envs">#</a></h2>
+      <h2>2. Companion Environment for Yescape.Triage <a class="headerlink" href="#companion-envs">#</a></h2>
       <p>
         While <code>Yescape.PySCF</code> (including <code>CUHF</code>, <code>dual_basis_dm</code>, and <code>KSPies</code>) and <code>Yescape.Transpile</code> run directly inside the main <code>yescape</code> environment,
-        executing GFN2-xTB reaction triage or Dandelion SE-GSM/NEB sampling locally uses the dedicated Conda environment specifications bundled in each submodule:
+        executing GFN2-xTB reaction triage locally uses the dedicated Conda environment specification bundled in the <code>triage</code> submodule:
       </p>
 
       <div class="code-wrap">
-        <div class="code-bar"><span>bash — Companion Conda Environments</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <div class="code-bar"><span>bash — Companion Conda Environment</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
         <pre><code># GFN2-xTB + XGBoost + TreeSHAP environment for Yescape.Triage
-$ conda env create -f external/triage/environment.yml
-
-# GFN2-xTB + pyGSM + FairChem UMA environment for Yescape.Dandelion (Yescape.Dand)
-$ conda env create -f external/dand/environment.yml</code></pre>
+$ conda env create -f external/triage/environment.yml</code></pre>
       </div>
     </section>
 
@@ -761,7 +758,7 @@ $ conda env create -f external/dand/environment.yml</code></pre>
       <div class="code-wrap">
         <div class="code-bar"><span>bash</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
         <pre><code># Verify top-level imports
-$ python -c "import Yescape; print(Yescape.__version__, Yescape.PySCF, Yescape.Transpile, Yescape.Triage, Yescape.Dand)"
+$ python -c "import Yescape; print(Yescape.__version__, Yescape.PySCF, Yescape.Transpile, Yescape.Triage)"
 
 # Run the automated test suite
 $ pytest tests -v</code></pre>

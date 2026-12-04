@@ -39,7 +39,7 @@ YESCAPE/
 │   ├── 3_Dispersion.py          # D2C-DFT and HF-DFT-D4 dispersion example
 │   ├── 4_Triage.py              # Reaction sensitivity triage example
 │   └── 5_Dandelion.py           # Automated reaction-space sampling pipeline example
-├── Tutorial/                    # Hands-on Jupyter notebooks (D2C-DFT_tutorial.ipynb)
+├── Tutorial/                    # 3-part Jupyter notebooks (1_Theory, 2_Molecular_D2C, 3_Solid_State)
 └── docs/                        # Documentation portal (docs/index.html & docs/serve.py)
 ```
 

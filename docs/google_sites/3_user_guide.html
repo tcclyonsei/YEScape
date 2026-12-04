@@ -327,11 +327,11 @@ h3 {
 /* Module Feature Matrix (ASE / PySCF style) */
 .module-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
   margin: 18px 0 24px;
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .module-grid { grid-template-columns: 1fr; }
 }
 .module-box {
@@ -709,7 +709,7 @@ html, body {
     <div class="page-header">
       <div class="breadcrumb"><a href="index.html">YESCAPE</a> / User Guide</div>
       <h1>User Guide</h1>
-      <p>Practical workflows across <code>Yescape.Structure</code>, <code>Yescape.PySCF</code>, <code>Yescape.Transpile</code>, <code>Yescape.Triage</code>, and <code>Yescape.Dandelion</code>.</p>
+      <p>Practical workflows across <code>Yescape.Structure</code>, <code>Yescape.PySCF</code>, <code>Yescape.Transpile</code>, and <code>Yescape.Triage</code>.</p>
     </div>
 
     <section class="doc-section" id="guide-structure">
@@ -868,36 +868,8 @@ job.execute()
       </div>
     </section>
 
-    <section class="doc-section" id="guide-dandelion">
-      <h2>5. Automated Reaction Space Sampling (<code>Yescape.Dandelion</code> / <code>Yescape.Dand</code>) <a class="headerlink" href="#guide-dandelion">#</a></h2>
-      <p>
-        <code>Yescape.Dandelion</code> (aliased as <code>Yescape.Dand</code>) wraps <b>Dandelion</b> (Lee <i>et al.</i>, <i>Adv. Sci.</i> <b>12</b>, 2409009 (2025))
-        for automated sampling of equilibrium and near-transition-state reactive regions using GFN2-xTB, SE-GSM, NEB, and ORCA force refinement:
-      </p>
-      <div class="code-wrap">
-        <div class="code-bar"><span>python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-        <pre><code>import Yescape
-from Yescape import Structure
-
-diene      = Structure.from_xyz("Examples/structures/H2O.xyz", name="reactant_A")
-dienophile = Structure.from_xyz("Examples/structures/H2O.xyz", name="reactant_B")
-adduct     = Structure.from_xyz("Examples/structures/H2O.xyz", name="product")
-
-# Generate a 3-stage pipeline script (prep -> sample -> refine)
-job = Yescape.Dand(
-    reactant=[diene, dienophile],
-    product=adduct,
-    stage="all",
-    engine="uma",
-    method="both",
-    n_samples=30,
-)
-script_path = job.calculate(directory="dand_diels_alder", mode="w")</code></pre>
-      </div>
-    </section>
-
     <section class="doc-section" id="interactive-tools">
-      <h2>6. Interactive Parameter &amp; Triage Lookup <a class="headerlink" href="#interactive-tools">#</a></h2>
+      <h2>5. Interactive Parameter &amp; Triage Lookup <a class="headerlink" href="#interactive-tools">#</a></h2>
       <div class="calc-grid">
         <div class="calc-box">
           <h4>D²C vs. DFT-D4 Damping Parameters</h4>
@@ -961,8 +933,7 @@ script_path = job.calculate(directory="dand_diels_alder", mode="w")</code></pre>
       <li><a href="#guide-pyscf">2. Yescape.PySCF &amp; KSPies</a></li>
       <li><a href="#guide-transpile">3. Yescape.Transpile</a></li>
       <li><a href="#guide-triage">4. Yescape.Triage</a></li>
-      <li><a href="#guide-dandelion">5. Yescape.Dandelion</a></li>
-      <li><a href="#interactive-tools">6. Interactive Lookup</a></li>
+      <li><a href="#interactive-tools">5. Interactive Lookup</a></li>
     </ul>
   </aside>
 </div>

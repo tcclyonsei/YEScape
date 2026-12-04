@@ -327,11 +327,11 @@ h3 {
 /* Module Feature Matrix (ASE / PySCF style) */
 .module-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
   margin: 18px 0 24px;
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .module-grid { grid-template-columns: 1fr; }
 }
 .module-box {
@@ -719,7 +719,6 @@ html, body {
           <span class="hero-badge">Yescape.PySCF (CUHF, DBHF, KSPies)</span>
           <span class="hero-badge">Yescape.Transpile</span>
           <span class="hero-badge">Yescape.Triage</span>
-          <span class="hero-badge">Yescape.Dandelion</span>
         </div>
       </div>
     </div>
@@ -744,10 +743,6 @@ html, body {
           <h4>Yescape.Triage</h4>
           <p>First-class integration with <code>chemtriage</code>: rapid GFN2-xTB reaction descriptors, XGBoost density-sensitivity prediction, and exact TreeSHAP attribution.</p>
         </a>
-        <a class="module-box" href="user-guide.html#guide-dandelion">
-          <h4>Yescape.Dandelion (Yescape.Dand)</h4>
-          <p>Automated chemical reaction space sampling (equilibrium &amp; near-TS SE-GSM/NEB exploration with ORCA force refinement) for machine-learning interatomic potential (MLIP) training.</p>
-        </a>
       </div>
     </section>
 
@@ -762,11 +757,10 @@ html, body {
 │   ├── base.py                  # BashTranspiler &amp; result containers (HFDFTResult)
 │   ├── PySCF/                   # PySCF extensions: cuhf.py, dbhf.py, and KSPies/ (RWY, UWY, RZMP, UZMP)
 │   ├── Transpile/               # External code transpilers: Orca.py, QChem.py, Disp.py
-│   ├── Triage/                  # Reaction density-sensitivity triage &amp; TreeSHAP attribution
-│   └── Dandelion/               # Automated reaction-space &amp; near-TS sampler (aliased as Yescape.Dand)
-├── external/                    # Bundled laboratory submodules (triage, dand, KSPies)
+│   └── Triage/                  # Reaction density-sensitivity triage &amp; TreeSHAP attribution
+├── external/                    # Bundled laboratory submodules (triage, KSPies)
 ├── Examples/                    # Standalone molecular (1_Cluster/) &amp; solid (2_Solid/) examples
-├── Tutorial/                    # Jupyter notebook tutorials (D2C-DFT_tutorial.ipynb)
+├── Tutorial/                    # 3-part Jupyter tutorials (1_Theory, 2_Molecular_D2C, 3_Solid_State)
 └── docs/                        # Multi-page documentation website</code></pre>
       </div>
     </section>
@@ -780,11 +774,11 @@ html, body {
         <tbody>
           <tr>
             <td><a href="installation.html"><b>Installation</b></a></td>
-            <td>Cloning with submodules, setting up Conda environments, and installing companion environments for <code>triage</code> and <code>dand</code>.</td>
+            <td>Cloning with submodules, setting up Conda environments, and installing companion environment for <code>triage</code>.</td>
           </tr>
           <tr>
             <td><a href="user-guide.html"><b>User Guide</b></a></td>
-            <td>Hands-on Python workflows for <code>Structure</code>, <code>Yescape.PySCF</code> (<code>CUHF</code>, <code>dual_basis_dm</code>, <code>KSPies</code>), <code>Yescape.Transpile</code>, <code>Yescape.Triage</code>, <code>Yescape.Dandelion</code>, and interactive parameter calculators.</td>
+            <td>Hands-on Python workflows for <code>Structure</code>, <code>Yescape.PySCF</code> (<code>CUHF</code>, <code>dual_basis_dm</code>, <code>KSPies</code>), <code>Yescape.Transpile</code>, <code>Yescape.Triage</code>, and interactive parameter calculators.</td>
           </tr>
           <tr>
             <td><a href="api-reference.html"><b>API Reference</b></a></td>

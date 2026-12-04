@@ -179,7 +179,6 @@ def build_all_in_one(embed_css: str, js: str, logo_b64: str):
     <li style="padding-left:10px"><a href="#guide-pyscf">3.1 PySCF &amp; KSPies</a></li>
     <li style="padding-left:10px"><a href="#guide-transpile">3.2 Transpile</a></li>
     <li style="padding-left:10px"><a href="#guide-triage">3.3 Triage</a></li>
-    <li style="padding-left:10px"><a href="#guide-dandelion">3.4 Dandelion</a></li>
     <li><a href="#api-structure">4. API Reference</a></li>
     <li><a href="#cluster-examples">5. Examples</a></li>
     <li style="padding-left:10px"><a href="#periodic-solids">5.1 Periodic Solids</a></li>
