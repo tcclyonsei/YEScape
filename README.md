@@ -1,21 +1,21 @@
 <p align="center">
-  <img src="Logo.png" alt="YESCAPE Logo" width="180">
+  <img src="Logo.png" alt="YEScape Logo" width="180">
 </p>
 
-# YESCAPE: Yonsei Electronic Structure Calculations and Property Evaluation
+# YEScape: Yonsei Electronic Structure Calculations and Property Evaluation
 
-**YESCAPE** (imported in Python as `Yescape`) is a modular electronic structure calculation, workflow transpilation, and property evaluation suite developed at the **Theoretical & Computational Chemistry Laboratory (TCCL), Yonsei University**.
+**YEScape** (imported in Python as `Yescape`) is a modular electronic structure calculation, workflow transpilation, and property evaluation suite developed at the **Theoretical & Computational Chemistry Laboratory (TCCL), Yonsei University**.
 
-Designed as an extensible, ASE-inspired laboratory framework, `Yescape` integrates in-house quantum chemical methods, Kohn–Sham inversion toolkits, input/output workflow transpilers for external quantum chemistry packages, machine-learned reaction diagnostics, and automated chemical reaction space samplers.
+Designed as an extensible, ASE-inspired laboratory framework, `Yescape` integrates in-house quantum chemical methods, Kohn–Sham inversion toolkits, input/output workflow transpilers for external quantum chemistry packages, and machine-learned reaction diagnostics.
 
 ---
 
 ## 1. Package Architecture
 
 ```text
-YESCAPE/
+YEScape/
 ├── Yescape/                     # Core Python package (import Yescape)
-│   ├── __init__.py              # Top-level exports & aliases (KSPies, Dand, Transpiler)
+│   ├── __init__.py              # Top-level exports & aliases (KSPies, Transpiler)
 │   ├── struc2input.py           # Universal Structure container (XYZ, POSCAR, FHI-aims, ASE, PySCF)
 │   ├── base.py                  # Shared result containers and BashTranspiler runner
 │   ├── PySCF/                   # PySCF electronic structure extensions
@@ -26,19 +26,15 @@ YESCAPE/
 │   │   ├── Orca.py              # Orca transpiler (MORead non-SCF workflow)
 │   │   ├── QChem.py             # QChem transpiler (DC_DFT = TRUE energies & analytic forces)
 │   │   └── Disp.py              # Disp transpiler (DFT-D4 and D2C-DFT dispersion)
-│   ├── Triage/                  # First-class reaction triage subpackage (backed by external/triage)
-│   │   ├── __init__.py          # Callable subpackage & dynamic module proxy to external/triage
-│   │   └── core.py              # Triage runner, TreeSHAP parser, coverage & band utilities, WebUI launcher
-│   └── Dandelion/               # Automated chemical reaction space sampler (aliased as Yescape.Dand)
-│       ├── __init__.py          # Callable subpackage & dynamic module proxy to external/dand
-│       └── core.py              # Dandelion pipeline runner (prep, sample, refine)
-├── external/                    # Bundled TCCL Git submodules (triage, dand, KSPies)
+│   └── Triage/                  # First-class reaction triage subpackage (backed by external/triage)
+│       ├── __init__.py          # Callable subpackage & dynamic module proxy to external/triage
+│       └── core.py              # Triage runner, TreeSHAP parser, coverage & band utilities, WebUI launcher
+├── external/                    # Bundled TCCL Git submodules (triage, KSPies)
 ├── Examples/                    # Standalone molecular & periodic solid-state examples
 │   ├── 1_Cluster/               # Molecular scripts (1_PySCF.py, 2_ORCA.py, 3_QCHEM.py, 4_CP2K.py)
 │   ├── 2_Solid/                 # Native periodic input decks (1_VASP/, 2_FHIAIMS/, 3_CP2K/)
 │   ├── 3_Dispersion.py          # D2C-DFT and HF-DFT-D4 dispersion example
-│   ├── 4_Triage.py              # Reaction sensitivity triage example
-│   └── 5_Dandelion.py           # Automated reaction-space sampling pipeline example
+│   └── 4_Triage.py              # Reaction sensitivity triage example
 ├── Tutorial/                    # 3-part Jupyter notebooks (1_Theory, 2_Molecular_D2C, 3_Solid_State)
 └── docs/                        # Documentation portal (docs/index.html & docs/serve.py)
 ```
@@ -47,23 +43,22 @@ YESCAPE/
 
 ## 2. Installation
 
-Installing `YESCAPE` via `pip install -e .` automatically initializes all bundled laboratory submodules (`external/triage`, `external/dand`, and `external/KSPies`) via `setup.py`.
+Installing `YEScape` via `pip install -e .` automatically initializes all bundled laboratory submodules (`external/triage` and `external/KSPies`) via `setup.py`.
 
 ```bash
-# 1. Clone the repository and install YESCAPE in editable mode
+# 1. Clone the repository and install YEScape in editable mode
 git clone --recurse-submodules https://github.com/tcclyonsei/YEScape.git
-cd dcdft_tutorial
+cd YEScape
 
-# 2. Create the conda environment and install YESCAPE
+# 2. Create the conda environment and install YEScape
 conda env create -f environment.yml
 conda activate yescape
 pip install -e .
 ```
 
-Optional companion environments for running GFN2-xTB / XGBoost predictions in `Yescape.Triage` or transition-state sampling in `Yescape.Dandelion`:
+Optional companion environment for running GFN2-xTB / XGBoost predictions in `Yescape.Triage`:
 ```bash
 conda env create -f external/triage/environment.yml
-conda env create -f external/dand/environment.yml
 ```
 
 ---
@@ -125,21 +120,6 @@ print(classify_coverage(f2.symbols))   # ('calibrated', [])
 print(triage_band(4.70))               # ('BE VERY CAUTIOUS', ...)
 
 job = Triage([(f2, -1), (f, 2)], workdir="triage_f2", mode="write")
-job.execute()
-```
-
-### 3.4 `Yescape.Dandelion` (`Yescape.Dand`): Automated Chemical Reaction Space Sampling
-```python
-from Yescape.Dandelion import Dand
-
-job = Dand(
-    stage="all",
-    smiles=["C=CC=C.C=C", "C=CC=C.C=CC=O"],
-    max_workers=4,
-    orca_command="orca",
-    workdir="dand_diels_alder",
-    mode="write",
-)
 job.execute()
 ```
 
