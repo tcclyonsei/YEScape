@@ -35,8 +35,7 @@ YEScape/
 │   ├── 2_Solid/                 # Native periodic input decks (1_VASP/, 2_FHIAIMS/, 3_CP2K/)
 │   ├── 3_Dispersion.py          # D2C-DFT and HF-DFT-D4 dispersion example
 │   └── 4_Triage.py              # Reaction sensitivity triage example
-├── Tutorial/                    # 3-part Jupyter notebooks (1_Theory, 2_Molecular_D2C, 3_Solid_State)
-└── docs/                        # Documentation portal (docs/index.html & docs/serve.py)
+└── Tutorial/                    # 3-part Jupyter notebooks (1_Theory, 2_Molecular_D2C, 3_Solid_State)
 ```
 
 ---
@@ -121,15 +120,4 @@ print(triage_band(4.70))               # ('BE VERY CAUTIOUS', ...)
 
 job = Triage([(f2, -1), (f, 2)], workdir="triage_f2", mode="write")
 job.execute()
-```
-
----
-
-## 4. Documentation Website (`docs/`)
-
-To launch the local documentation portal (`docs/index.html`):
-
-```bash
-python docs/serve.py --port 8080
-# Open http://127.0.0.1:8080 in your browser
 ```
