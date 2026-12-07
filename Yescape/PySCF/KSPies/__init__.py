@@ -44,6 +44,22 @@ try:
     from kspies.util import eval_vh, eval_vxc, mo2ao, parse_guide, readwfn
     from kspies.wy import RWY, UWY, numint_3c2b, project_b, wyscf
     from kspies.zmp import DIIS, RZMP, UZMP
+
+    # Compatibility shim for PySCF >= 2.12 where get_occ() writes to self.scf_summary['gap']
+    for _cls in (RWY, UWY, RZMP, UZMP):
+        if _cls is not None and not getattr(_cls, '_yescape_scf_summary_patched', False):
+            _orig_init = _cls.__init__
+
+            def _make_patched_init(orig):
+                def _patched_init(self, *args, **kwargs):
+                    if not hasattr(self, 'scf_summary'):
+                        self.scf_summary = {}
+                    return orig(self, *args, **kwargs)
+                return _patched_init
+
+            _cls.__init__ = _make_patched_init(_orig_init)
+            _cls._yescape_scf_summary_patched = True
+
     wfnreader = readwfn
     HAS_KSPIES = True
 except ImportError:

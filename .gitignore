@@ -23,6 +23,7 @@ Thumbs.db
 External_examples/
 Trials/
 docs/
+tests/
 
 # Calculation directories written by the examples
 orca_*/
